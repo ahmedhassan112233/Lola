@@ -1,0 +1,915 @@
+<!--
+🔥 TO LAILA - FINAL ROMANTIC VERSION 🔥
+
+الملفات المطلوبة جنب index.html:
+
+1- lola.png   (صورتها)
+2- music.mp3  (اغنية رومانسية لعمرو دياب)
+
+مثال اغاني:
+- مكانك
+- وانت معايا
+- يا قمر
+
+اسم الباسوورد:
+05082006
+-->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Laila ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Cairo',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top,#43104f,#120018,#050505);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* SCROLL */
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#ff4d88;
+      border-radius:20px;
+    }
+
+    /* HEARTS */
+
+    .hearts{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff4d88;
+      bottom:-50px;
+      animation:float linear infinite;
+      opacity:.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+      }
+
+      30%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    /* PASSWORD */
+
+    .password-page{
+      position:fixed;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+      linear-gradient(135deg,#18001d,#2d0039,#090009);
+      z-index:9999;
+      transition:1s;
+    }
+
+    .login-box{
+
+      width:90%;
+      max-width:420px;
+
+      background:rgba(255,255,255,.05);
+
+      backdrop-filter:blur(10px);
+
+      border-radius:35px;
+
+      padding:40px 30px;
+
+      border:1px solid rgba(255,255,255,.1);
+
+      box-shadow:0 0 40px rgba(255,0,90,.4);
+
+      text-align:center;
+
+    }
+
+    .avatar{
+
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid #ff4d88;
+      margin-top:-90px;
+      margin-bottom:15px;
+
+    }
+
+    .login-box h1{
+      color:#ff77aa;
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .login-box p{
+      color:#ddd;
+      margin-bottom:25px;
+      line-height:1.8;
+    }
+
+    input{
+
+      width:100%;
+      padding:17px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      background:#120018;
+      color:white;
+      font-size:18px;
+      margin-bottom:20px;
+      text-align:center;
+
+    }
+
+    .unlock{
+
+      width:100%;
+      padding:18px;
+      border:none;
+      border-radius:20px;
+      background:
+      linear-gradient(45deg,#ff2f7b,#ff77aa);
+
+      color:white;
+
+      font-size:20px;
+
+      cursor:pointer;
+
+      transition:.4s;
+
+      font-weight:bold;
+
+    }
+
+    .unlock:hover{
+      transform:scale(1.04);
+    }
+
+    /* LOADING */
+
+    .loading{
+      position:fixed;
+      inset:0;
+      background:#120018;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:8888;
+    }
+
+    .loader{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      border:5px solid rgba(255,255,255,.1);
+      border-top:5px solid #ff4d88;
+      animation:spin 1s linear infinite;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:35px;
+    }
+
+    @keyframes spin{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    .loading p{
+      margin-top:25px;
+      font-size:22px;
+      color:#ff77aa;
+    }
+
+    /* MAIN */
+
+    .main{
+      display:none;
+      animation:fade 1.5s;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    /* HERO */
+
+    .hero{
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      text-align:center;
+
+      padding:20px;
+
+    }
+
+    .hero img{
+
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      object-fit:cover;
+
+      border:6px solid #ff4d88;
+
+      box-shadow:
+      0 0 30px #ff4d88,
+      0 0 80px rgba(255,0,90,.5);
+
+      animation:pulse 3s infinite;
+
+    }
+
+    @keyframes pulse{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.05);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+
+    }
+
+    .hero h1{
+
+      margin-top:30px;
+
+      font-size:65px;
+
+      color:#ff77aa;
+
+      text-shadow:0 0 20px rgba(255,0,90,.5);
+
+    }
+
+    .hero p{
+
+      max-width:800px;
+
+      margin-top:20px;
+
+      line-height:2.2;
+
+      font-size:24px;
+
+      color:#eee;
+
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 20px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .title{
+
+      text-align:center;
+      font-size:50px;
+      margin-bottom:60px;
+      color:#ff77aa;
+
+    }
+
+    /* MESSAGE */
+
+    .message{
+
+      background:rgba(255,255,255,.05);
+
+      padding:45px;
+
+      border-radius:30px;
+
+      line-height:2.4;
+
+      font-size:23px;
+
+      border:1px solid rgba(255,255,255,.08);
+
+      box-shadow:0 0 30px rgba(255,0,90,.15);
+
+    }
+
+    /* CARDS */
+
+    .cards{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:25px;
+
+    }
+
+    .card{
+
+      background:rgba(255,255,255,.05);
+
+      padding:35px;
+
+      border-radius:30px;
+
+      transition:.4s;
+
+      border:1px solid rgba(255,255,255,.08);
+
+      text-align:center;
+
+    }
+
+    .card:hover{
+
+      transform:
+      translateY(-10px)
+      scale(1.03);
+
+      box-shadow:
+      0 0 25px rgba(255,0,90,.3);
+
+    }
+
+    .card h2{
+      color:#ff77aa;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:2;
+      color:#ddd;
+    }
+
+    /* TIMELINE */
+
+    .timeline{
+
+      border-right:3px solid #ff4d88;
+
+      padding-right:30px;
+
+    }
+
+    .item{
+
+      position:relative;
+
+      margin-bottom:50px;
+
+    }
+
+    .item::before{
+
+      content:'❤️';
+
+      position:absolute;
+
+      right:-47px;
+
+      top:0;
+
+      font-size:22px;
+
+    }
+
+    .item h3{
+
+      color:#ff77aa;
+
+      margin-bottom:10px;
+
+      font-size:30px;
+
+    }
+
+    .item p{
+      line-height:2;
+      color:#ddd;
+      font-size:20px;
+    }
+
+    /* COUNTER */
+
+    .counter{
+
+      text-align:center;
+
+      font-size:40px;
+
+      line-height:2;
+
+      color:white;
+
+    }
+
+    /* FINAL */
+
+    .final{
+
+      text-align:center;
+
+    }
+
+    .final h1{
+
+      font-size:65px;
+
+      color:#ff77aa;
+
+      margin-bottom:20px;
+
+    }
+
+    .final p{
+
+      font-size:24px;
+
+      color:#ddd;
+
+      margin-bottom:40px;
+
+    }
+
+    .btn{
+
+      display:inline-block;
+
+      padding:20px 45px;
+
+      border-radius:60px;
+
+      background:
+      linear-gradient(45deg,#25D366,#39ff88);
+
+      color:white;
+
+      text-decoration:none;
+
+      font-size:24px;
+
+      transition:.4s;
+
+      box-shadow:
+      0 0 25px rgba(37,211,102,.4);
+
+    }
+
+    .btn:hover{
+
+      transform:scale(1.08);
+
+    }
+
+    footer{
+
+      text-align:center;
+
+      padding:40px;
+
+      color:#999;
+
+    }
+
+    audio{
+      display:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- PASSWORD -->
+
+<div class="password-page" id="passwordPage">
+
+  <div class="login-box">
+
+    <img src="lola.png" class="avatar">
+
+    <h1>To Laila ❤️</h1>
+
+    <p>
+      في حاجات مينفعش يشوفها غيرك…
+      وفي كلام متكتبش غير ليكي ❤️
+    </p>
+
+    <input
+    type="password"
+    id="password"
+    placeholder="اكتبي تاريخ ميلادك ❤️">
+
+    <button class="unlock" onclick="openSite()">
+      💕 Unlock 💕
+    </button>
+
+  </div>
+
+</div>
+
+<!-- LOADING -->
+
+<div class="loading" id="loading">
+
+  <div class="loader">
+    ❤️
+  </div>
+
+  <p>
+    ثواني بس يا أجمل حاجة حصلتلي ❤️
+  </p>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <img src="lola.png">
+
+    <h1>ليلي ❤️</h1>
+
+    <p>
+
+      يمكن الكلام ميصلحش كل حاجة…
+      بس والله ما كان قصدي أزعلك يوم.
+
+      إنتِ مش مجرد حد بحبه…
+      إنتِ أكتر شخص فرق معايا فعلًا ❤️
+
+    </p>
+
+  </div>
+
+  <!-- APOLOGY -->
+
+  <section>
+
+    <div class="title">
+      رسالة من قلبي ❤️
+    </div>
+
+    <div class="message">
+
+      ليلي…
+
+      أنا عارف إن الزعل اللي جواكي كبير،
+      وعارف إن في كلام كان ممكن يتقال أحسن من كده.
+
+      بس الحقيقة الوحيدة اللي عمري ما شكيت فيها…
+      إني بحبك بجد ❤️
+
+      ومن يوم 29/4/2026
+      وأنا قلبي اختارك.
+
+      ويوم 3/5…
+      أول مرة شوفتك فيها بعد حبنا،
+      عرفت إن مفيش حد يشبهك.
+
+      كنتِ أجمل من كل تخيل،
+      وأحن من كل الكلام،
+      وأقرب لقلبي من أي حد ❤️
+
+      أنا مش كامل…
+      بس عمري ما حبيت حد زيك.
+
+      ولو رجع بيا الوقت ألف مرة…
+      هختارك إنتِ كل مرة ❤️
+
+    </div>
+
+  </section>
+
+  <!-- TIMELINE -->
+
+  <section>
+
+    <div class="title">
+      حكايتنا ❤️
+    </div>
+
+    <div class="timeline">
+
+      <div class="item">
+
+        <h3>29 / 4 / 2026 ❤️</h3>
+
+        <p>
+          اليوم اللي قلبي قالك فيه الحقيقة…
+          واليوم اللي بقيتي فيه أجمل حاجة في حياتي.
+        </p>
+
+      </div>
+
+      <div class="item">
+
+        <h3>3 / 5 ❤️</h3>
+
+        <p>
+          أول مرة أشوفك فيها بعد ما حبينا بعض…
+          في المنصورة ❤️
+
+          واليوم ده مستحيل أنساه طول عمري.
+        </p>
+
+      </div>
+
+      <div class="item">
+
+        <h3>كل يوم معاكي ❤️</h3>
+
+        <p>
+          بيأكدلي إنك أحلى حد قابلته في حياتي.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- WHY -->
+
+  <section>
+
+    <div class="title">
+      ليه إنتِ مختلفة؟ ❤️
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h2>ضحكتك ❤️</h2>
+
+        <p>
+          أكتر حاجة بتطمني حتى لو الدنيا كلها مش كويسة.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>اهتمامك ❤️</h2>
+
+        <p>
+          بيخليني أحس إن ليا مكان عند حد بجد.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>وجودك ❤️</h2>
+
+        <p>
+          كفاية يخليني مبسوط من غير أي حاجة.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h2>عيونك ❤️</h2>
+
+        <p>
+          أكتر مكان بحس فيه بالأمان.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTER -->
+
+  <section>
+
+    <div class="title">
+      من يوم ما حبيتك ❤️
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+  </section>
+
+  <!-- FINAL -->
+
+  <section class="final">
+
+    <h1>
+      تديني فرصة تانية؟ ❤️
+    </h1>
+
+    <p>
+
+      والله ما عايز غير رضاكي…
+      ومش عايز أشوف زعلك تاني ❤️
+
+    </p>
+
+    <a
+    href="https://wa.me/201029492347?text=سامحتك%20بس%20متزعلنيش%20تاني%20❤️"
+    class="btn"
+    target="_blank">
+
+      ابعتيلي ❤️
+
+    </a>
+
+  </section>
+
+  <footer>
+    Made With Love By Ahmed ❤️
+  </footer>
+
+</div>
+
+<!-- MUSIC -->
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+  // PASSWORD
+
+  function openSite(){
+
+    let pass =
+    document.getElementById("password").value;
+
+    if(pass === "05082006"){
+
+      document.getElementById("passwordPage")
+      .style.display = "none";
+
+      document.getElementById("loading")
+      .style.display = "flex";
+
+      setTimeout(()=>{
+
+        document.getElementById("loading")
+        .style.display = "none";
+
+        document.getElementById("main")
+        .style.display = "block";
+
+      },3000);
+
+    }else{
+
+      alert("الباسوورد غلط ❤️");
+
+    }
+
+  }
+
+  // HEARTS
+
+  const hearts =
+  document.getElementById("hearts");
+
+  setInterval(()=>{
+
+    let heart =
+    document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+    Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+    (Math.random()*25+15)+"px";
+
+    heart.style.animationDuration =
+    (Math.random()*5+5)+"s";
+
+    hearts.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },8000);
+
+  },300);
+
+  // COUNTER
+
+  const startDate =
+  new Date("2026-04-29T00:00:00");
+
+  function updateCounter(){
+
+    const now = new Date();
+
+    const diff = now - startDate;
+
+    const days =
+    Math.floor(diff/(1000*60*60*24));
+
+    const hours =
+    Math.floor((diff/(1000*60*60))%24);
+
+    const minutes =
+    Math.floor((diff/(1000*60))%60);
+
+    const seconds =
+    Math.floor((diff/1000)%60);
+
+    document.getElementById("counter")
+    .innerHTML = `
+
+      ❤️ ${days} يوم <br>
+      ❤️ ${hours} ساعة <br>
+      ❤️ ${minutes} دقيقة <br>
+      ❤️ ${seconds} ثانية
+
+    `;
+
+  }
+
+  setInterval(updateCounter,1000);
+
+  updateCounter();
+
+</script>
+
+</body>
+</html>
